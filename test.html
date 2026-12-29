@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inventory Management System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f8;
+    }
+
+    header {
+      background: #1e293b;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 8px;
+      margin: 5px 0;
+      width: 100%;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background: #e5e7eb;
+    }
+
+    .low {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>Inventory Management System</header>
+
+<div class="container">
+
+  <!-- ADD PRODUCT -->
+  <div class="card">
+    <h3>Add Product</h3>
+    <input id="name" placeholder="Product Name">
+    <input id="sku" placeholder="SKU">
+    <input id="qty" type="number" placeholder="Quantity">
+    <input id="min" type="number" placeholder="Min Stock">
+    <button onclick="addProduct()">Add Product</button>
+  </div>
+
+  <!-- INVENTORY TABLE -->
+  <div class="card">
+    <h3>Inventory</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>SKU</th>
+          <th>Quantity</th>
+        </tr>
+      </thead>
+      <tbody id="inventory"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+  let inventory = [];
+
+  function addProduct() {
+    const product = {
+      name: name.value,
+      sku: sku.value,
+      quantity: Number(qty.value),
+      min: Number(min.value)
+    };
+
+    inventory.push(product);
+    renderInventory();
+
+    name.value = sku.value = qty.value = min.value = "";
+  }
+
+  function renderInventory() {
+    const tbody = document.getElementById("inventory");
+    tbody.innerHTML = "";
+
+    inventory.forEach(p => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${p.name}</td>
+        <td>${p.sku}</td>
+        <td class="${p.quantity < p.min ? 'low' : ''}">
+          ${p.quantity}
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+</script>
+
+</body>
+</html>
